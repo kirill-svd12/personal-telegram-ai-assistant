@@ -1,0 +1,11 @@
+name = "personal-telegram-assistant-api"
+main = "index.js"
+compatibility_date = "2026-11-29"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "personal-telegram-assistant"
+database_id = "96883594-0c91-4eba-bb73-7723edba7c4c"
