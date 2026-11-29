@@ -1,0 +1,39 @@
+name: Telegram Assistant
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram-assistant-state
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Synchronize Telegram and send due messages
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_STRING_SESSION: ${{ secrets.TG_STRING_SESSION }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          CONTROL_CHAT_ID: ${{ secrets.CONTROL_CHAT_ID }}
+          OWNER_USER_ID: ${{ secrets.OWNER_USER_ID }}
+          CF_GATEWAY_URL: ${{ secrets.CF_GATEWAY_URL }}
+          CF_GATEWAY_SECRET: ${{ secrets.CF_GATEWAY_SECRET }}
+          TIMEZONE: Europe/Moscow
+        run: python run_once.py
