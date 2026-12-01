@@ -568,18 +568,22 @@ async def main(once: bool = False) -> None:
                         last_id = store.last_message_id(chat_id)
                         if last_id:
                             # Advance through missed messages from the stored cursor.
+                            newest_id = last_id
                             async for msg in client.iter_messages(chat, min_id=last_id, reverse=True, limit=600):
                                 if msg.raw_text:
                                     store.ingest(chat_id, msg.id, msg.date, msg.raw_text, message_link(chat_id, chat, msg.id))
-                                store.advance_cursor(chat_id, msg.id)
+                                newest_id = max(newest_id, msg.id)
+                            if newest_id != last_id:
+                                store.advance_cursor(chat_id, newest_id)
                         else:
                             # New source: inspect only the newest messages, not its full history.
-                            recent = await client.get_messages(chat, limit=600)
+                            recent = await client.get_messages(chat, limit=50)
                             cutoff = datetime.now(timezone.utc) - timedelta(days=30)
                             for msg in reversed(recent):
                                 if msg.raw_text and msg.date >= cutoff:
                                     store.ingest(chat_id, msg.id, msg.date, msg.raw_text, message_link(chat_id, chat, msg.id))
-                                store.advance_cursor(chat_id, msg.id)
+                            if recent:
+                                store.advance_cursor(chat_id, max(msg.id for msg in recent))
                     except Exception as exc:
                         LOG.error("Source sync failed for %s: %s", chat_id, type(exc).__name__)
             if once:
