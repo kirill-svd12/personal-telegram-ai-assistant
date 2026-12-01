@@ -20,8 +20,9 @@ def check() -> int:
         problems.append("Нет .env: скопируйте .env.example и заполните значения")
     required = (
         "TG_API_ID", "TG_API_HASH", "TG_PHONE", "TG_BOT_TOKEN",
-        "CONTROL_CHAT_ID", "OWNER_USER_ID", "CF_ACCOUNT_ID", "CF_API_TOKEN",
+        "CONTROL_CHAT_ID", "OWNER_USER_ID",
     )
+    required += ("CF_GATEWAY_SECRET",) if os.getenv("CF_GATEWAY_URL") else ("CF_ACCOUNT_ID", "CF_API_TOKEN")
     problems.extend(f"Не задано {name}" for name in required if not os.getenv(name))
     for name in ("TG_API_ID", "CONTROL_CHAT_ID", "OWNER_USER_ID"):
         if os.getenv(name):
@@ -36,7 +37,7 @@ def check() -> int:
     session_path = Path(os.getenv("SESSION_PATH", "telegram.session"))
     if not session_path.is_absolute():
         session_path = root / session_path
-    if not session_path.is_file():
+    if not session_path.is_file() and not os.getenv("TG_STRING_SESSION") and not (root / "telegram.string-session").is_file():
         problems.append("Нет Telegram-сессии: запустите python login.py локально и перенесите файл сессии")
     if problems:
         print("Проверка не пройдена:")

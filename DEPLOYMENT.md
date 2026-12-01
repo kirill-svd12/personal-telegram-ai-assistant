@@ -14,7 +14,7 @@
 1. На [my.telegram.org/apps](https://my.telegram.org/apps) получите `TG_API_ID` и `TG_API_HASH`.
 2. Создайте бота через `@BotFather`. Отключите его privacy mode, чтобы он получал обычный текст в приватной управляющей группе.
 3. Создайте приватную управляющую группу, добавьте бота и определите числовые `CONTROL_CHAT_ID` и `OWNER_USER_ID`.
-4. Локально установите Python 3.12, выполните `pip install -r requirements.txt`, заполните `.env` по `.env.example` и запустите `python login.py`. Код подтверждения и пароль 2FA вводятся только в локальном терминале. Файл `telegram.string-session` даёт полный доступ к сессии; храните его как пароль.
+4. Локально установите Python 3.12, выполните `pip install -r requirements.txt`, заполните `.env` по `.env.example` и запустите `python login.py`. Если код подтверждения не приходит, выполните `pip install "qrcode[pil]"` и `python login_qr.py`, затем отсканируйте QR-код в мобильном Telegram нужного аккаунта через «Настройки → Устройства → Подключить устройство». Код и пароль 2FA вводятся только локально. Файл `telegram.string-session` даёт полный доступ к сессии; храните его как пароль.
 
 ## 2. Cloudflare
 

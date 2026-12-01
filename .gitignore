@@ -2,6 +2,8 @@
 *.session
 *.session-journal
 *.string-session
+telegram-login-qr.png
+telegram-login-qr.html
 *.sqlite3
 __pycache__/
 .pytest_cache/
