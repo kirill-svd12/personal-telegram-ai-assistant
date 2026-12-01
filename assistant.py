@@ -509,6 +509,7 @@ def latest_closed_period(now: datetime) -> datetime:
 
 async def main(once: bool = False) -> None:
     logging.basicConfig(level=logging.INFO)
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     store = Store(os.getenv("DATABASE_PATH", "assistant.sqlite3"))
     tz = ZoneInfo(os.getenv("TIMEZONE", "Europe/Moscow"))
     control = int(required("CONTROL_CHAT_ID"))
